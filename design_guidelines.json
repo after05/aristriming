@@ -1,0 +1,84 @@
+{
+  "theme": "DARK",
+  "archetype": "5 (Jewel & Luxury)",
+  "rationale": "For 'Ariana Streaming', a dark cinematic theme mimics a movie theater environment, ideal for streaming services. A premium, high-contrast UI builds trust for transactions. Avoided purple/teal completely as instructed, relying on Cinematic Red and Neon accents based on specific brand identities within the cards.",
+  "colors": {
+    "background_base": "#05050A",
+    "surface_main": "#0F0F16",
+    "surface_glass": "bg-black/60 backdrop-blur-xl",
+    "primary_cta": "#E11D48",
+    "primary_cta_hover": "#BE123C",
+    "whatsapp_cta": "#25D366",
+    "whatsapp_cta_hover": "#16A34A",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "border_subtle": "rgba(255,255,255,0.08)",
+    "border_highlight": "rgba(255,255,255,0.2)"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-semibold",
+      "body": "text-base leading-relaxed",
+      "small_label": "text-xs tracking-[0.2em] uppercase font-bold text-slate-400"
+    }
+  },
+  "layout": {
+    "spacing_scale": "p-6, p-8, gap-6, gap-8",
+    "strategy": "Mobile-first, utilizing generous padding. The product grid should be grid-cols-1 on mobile, md:grid-cols-2, lg:grid-cols-3 or 4. Avoid symmetrical center-alignment for text; left-align content in product cards and hero for better scanability. Use 'Bento' grid style for the category selector."
+  },
+  "surfaces_and_micro_themes": {
+    "header": "Crystal Glass (bg-black/60, backdrop-blur-xl, border-b border-white/10) with sticky positioning z-50.",
+    "product_cards": "Flat dark surface (bg-[#0F0F16]), 1px border-white/5, subtle inner highlight. Rounded-xl or rounded-2xl.",
+    "buttons": "Tactile, sharp text, no excessive drop-shadows. Solid background with hover state changing to a lighter hue.",
+    "checkout_modal": "Neumorphic clay/crisp feel. Solid bg-[#1E1E28] with sharp 1px border-white/10 to ground it. High contrast for bank details."
+  },
+  "components": {
+    "hero": {
+      "description": "Left-aligned bold text, atmospheric dark background (use red/amber radial gradients subtly in the corners, NO purple/blue). High-impact CTA to 'Ver Catálogo'.",
+      "overlay": "bg-black/40 gradient to bottom"
+    },
+    "category_filter": {
+      "description": "Horizontal scrollable chips or sticky bento grid section. Categories: Stock, Extras, Lotes 10, 1 Mes, 6 Meses, 12 Meses, Música, Paneles, Gamepass, Actas."
+    },
+    "product_card": {
+      "description": "Displays streaming platform. Include a representative Lucide icon (Tv, Film, MonitorPlay, Music, Gamepad2). Price section split: 'Perfil' (1 screen) and 'Completa' (Full account). Clicking a price selects that option and adds to 'selection'."
+    },
+    "sticky_checkout_bar": {
+      "description": "Fixed at bottom (z-40). Shows total items and total price. 'Proceder al Pago' button. Hidden if nothing selected."
+    },
+    "whatsapp_checkout_modal": {
+      "description": "Shadcn Dialog. Step 1: Transfer info (Banregio, 058597000076507827, Ariana Sanchez). Emphasize 'Concepto = Tu Nombre' in yellow/red warning box. Step 2: Input field for customer to type their name. Step 3: Green WhatsApp button that constructs the URL: `https://wa.me/5216624157008?text=...` with order details and concept name."
+    }
+  },
+  "images_and_media": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1776702683574-f91f73a3cd26?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzh8MHwxfHNlYXJjaHwzfHx3YXRjaGluZyUyMG1vdmllJTIwb24lMjBwaG9uZSUyMGRhcmt8ZW58MHx8fHwxNzc4NDc5NTA1fDA&ixlib=rb-4.1.0&q=85",
+      "description": "A dark smartphone screen in darkness, abstract cinematic feel. Overlay heavily with black gradient."
+    },
+    "icons": {
+      "library": "lucide-react",
+      "instruction": "Do not attempt to load trademarked logos via images. Use lucide-react icons mapped to brand colors (e.g., Tv + Red for Netflix, MonitorPlay + Blue for Prime, Gamepad2 + Green for Xbox)."
+    }
+  },
+  "accessibility_and_interactions": {
+    "motion": "Use framer-motion for smooth staggered list entry of product cards. Micro-interactions on buttons (scale down slightly on active).",
+    "contrast": "Ensure white text on #05050A exceeds APCA requirements. Secondary text must be #94A3B8 or lighter.",
+    "data_testid": "MANDATORY on all buttons, category filters, and checkout inputs (e.g., data-testid='checkout-name-input', data-testid='whatsapp-submit')."
+  },
+  "instructions_to_main_agent": [
+    "1. Initialize layout with mobile-first grid, max-w-7xl container for PC.",
+    "2. Ensure header is fixed, with proper padding-top on the main content.",
+    "3. Build the Product Catalog with mock data representing the user's list (Vix, Paramount, Crunchyroll, Apple TV, Prime, Max, Disney+, Netflix, Office 365, Capcut, Canva, YouTube Premium, Spotify, Xbox).",
+    "4. Implement the selection state using React state (selected items array).",
+    "5. Build the Checkout Dialog using Shadcn Dialog. Ensure the bank details are highly visible and formatted beautifully.",
+    "6. Format the WhatsApp message properly using encodeURIComponent() for the final redirect.",
+    "7. MUST install lucide-react and use it for service icons.",
+    "8. Stick STRICTLY to the colors in this guide. NO PURPLE, NO TEAL. Use #E11D48 for primary CTA."
+  ]
+}
